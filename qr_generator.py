@@ -36,18 +36,33 @@ def main():
                 continue
 
             if not is_valid_url(url):
-                print("Error: Invalid URL. Please enter a valid link (e.g. https://example.com)")
+                print("Error: Invalid URL. (example: https://example.com)")
                 continue
 
-            output_dir = "output"
-            os.makedirs(output_dir, exist_ok=True)
 
+            save_path = input("Enter save path (leave empty for default 'output'): ").strip()
+
+            if not save_path:
+                save_path = "output"
+
+            os.makedirs(save_path, exist_ok=True)
+
+            
             while True:
                 file_name = input("Enter file name (without extension): ").strip()
                 if not file_name:
                     file_name = "qrcode"
 
-                file_path = os.path.join(output_dir, f"{file_name}.png")
+                
+                file_format = input("Choose format (png/jpg) [default: png]: ").strip().lower()
+                if file_format not in ["png", "jpg", ""]:
+                    print("Invalid format. Choose png or jpg.")
+                    continue
+
+                if not file_format:
+                    file_format = "png"
+
+                file_path = os.path.join(save_path, f"{file_name}.{file_format}")
 
                 if os.path.exists(file_path):
                     print("⚠️ File already exists! Choose another name.")
@@ -56,7 +71,8 @@ def main():
 
             try:
                 generate_qr(url, file_path)
-                print(f"QR code created successfully! Saved at: {os.path.abspath(file_path)}")
+                print(f"\nQR code created successfully!")
+                print(f"Saved at: {os.path.abspath(file_path)}")
             except Exception as e:
                 print(f"Something went wrong: {e}")
 
