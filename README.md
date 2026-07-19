@@ -51,5 +51,8 @@ qr genrator/
 
 ---
 
-## 👤 Author
-First GitHub project 🚀
+## I built this project to practice:
+
+GUI development with Tkinter
+Managing application state
+Implementing features like filtering, searching, and persistence
