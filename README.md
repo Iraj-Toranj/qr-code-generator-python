@@ -48,11 +48,3 @@ qr genrator/
 ## ⚠️ Notes
 - Only valid URLs (with http/https) are accepted  
 - Existing file names are not overwritten  
-
----
-
-## I built this project to practice:
-
-GUI development with Tkinter
-Managing application state
-Implementing features like filtering, searching, and persistence
